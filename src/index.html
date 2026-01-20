@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iloilo Museum of Contemporary Art - Archive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f0;
+            min-height: 100vh;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            position: relative;
+            height: 100vh;
+            background: #1a1a1a;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-date {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            line-height: 1.3;
+        }
+
+        .hero-button {
+            padding: 1rem 3rem;
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-button:hover {
+            background: white;
+            color: black;
+        }
+
+        /* Galleries Section */
+        .galleries-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0;
+            background: #f5f5f0;
+        }
+
+        .galleries-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+
+        .gallery-section {
+            background: #ffffff;
+            border-right: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-section:nth-child(3n) {
+            border-right: none;
+        }
+
+        .gallery-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 2rem 2rem 1.5rem 2rem;
+        }
+
+        .gallery-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #000000;
+            margin: 0;
+        }
+
+        .gallery-arrow {
+            font-size: 2rem;
+            color: #000000;
+            line-height: 1;
+            transition: transform 0.3s;
+            margin-left: 1rem;
+        }
+
+        .gallery-section:hover .gallery-arrow {
+            transform: translateX(5px);
+        }
+
+        .gallery-image-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            padding: 0 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-artists {
+            padding: 0 2rem 2rem 2rem;
+        }
+
+        .gallery-artists p {
+            color: #333;
+            font-size: 1rem;
+            line-height: 2.2;
+            margin: 0;
+        }
+
+        /* Archive Page Styles */
+        .archive-page {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #000000;
+            text-decoration: none;
+            font-size: 1rem;
+            margin-bottom: 3rem;
+            transition: gap 0.3s;
+        }
+
+        .back-btn:hover {
+            gap: 1rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .page-header h2 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: #000000;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* Search and Filter */
+        .search-filter-box {
+            background: #ffffff;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        .search-bar {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 1.2rem 1.2rem 1.2rem 3.5rem;
+            border: 2px solid #e0e0e0;
+            background: white;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #000000;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .filter-section {
+            margin-top: 1.5rem;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 1rem;
+            display: block;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .filter-tag {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .filter-tag:hover {
+            border-color: #000000;
+        }
+
+        .filter-tag.active {
+            background: #000000;
+            color: white;
+            border-color: #000000;
+        }
+
+        .clear-filters {
+            margin-top: 1rem;
+            color: #666;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: underline;
+        }
+
+        /* Artworks Grid */
+        .artworks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .artwork-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .artwork-card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .artwork-image-container {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .artwork-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .artwork-card:hover .artwork-image {
+            transform: scale(1.05);
+        }
+
+        .artwork-info {
+            padding: 1.5rem;
+        }
+
+        .artwork-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 0.5rem;
+        }
+
+        .artwork-meta {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .artwork-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            color: #333;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Detail View */
+        .detail-view {
+            background: white;
+            border: 1px solid #e0e0e0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .detail-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            padding: 3rem;
+        }
+
+        .detail-image-container {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #f5f5f5;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-info h2 {
+            font-size: 3rem;
+            color: #000000;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .info-group {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-group:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #999;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            color: #000000;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            color: #999;
+            grid-column: 1 / -1;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .galleries-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-section:nth-child(3n) {
+                border-right: 1px solid #e0e0e0;
+            }
+            
+            .gallery-section:nth-child(2n) {
+                border-right: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .galleries-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-section {
+                border-right: none;
+            }
+
+            .artworks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Homepage -->
+    <div id="home-page">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+            <img src="https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=1600" alt="Museum" class="hero-image">
+            <div class="hero-overlay">
+                <h2 class="hero-title">Iloilo Museum of<br>Contemporary Art Archive</h2>
+                <a href="https://www.ilomoca.org/" class="hero-button" target="_blank">Learn More</a>
+            </div>
+        </div>
+
+        <!-- Galleries Grid -->
+        <div class="galleries-container">
+            <div class="galleries-grid">
+                <!-- Gallery 1 -->
+                <div class="gallery-section" onclick="openArchive('1')">
+                    <div class="gallery-header">
+                        <h2>Old Masters</h2>
+                        <span class="gallery-arrow">→</span>
+                    </div>
+                    <div class="gallery-image-container">
+                        <img src="https://images.unsplash.com/photo-1578926078716-e65d6a6726a6?w=600" alt="Old Masters" class="gallery-image">
+                    </div>
+                    <div class="gallery-artists">
+                        <p>Jan Van Eyck</p>
+                        <p>Lucas Cranach The Elder</p>
+                        <p>Sandro Botticelli (sandro Filipepi)</p>
+                    </div>
+                </div>
+
+                <!-- Gallery 2 -->
+                <div class="gallery-section" onclick="openArchive('2')">
+                    <div class="gallery-header">
+                        <h2>Modern Art</h2>
+                        <span class="gallery-arrow">→</span>
+                    </div>
+                    <div class="gallery-image-container">
+                        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600" alt="Modern Art" class="gallery-image">
+                    </div>
+                    <div class="gallery-artists">
+                        <p>Ernst Ludwig Kirchner</p>
+                        <p>Pablo Picasso</p>
+                        <p>Johann Heinrich Wilhelm Tischbein</p>
+                    </div>
+                </div>
+
+                <!-- Gallery 3 -->
+                <div class="gallery-section" onclick="openArchive('3')">
+                    <div class="gallery-header">
+                        <h2>Contemporary Art</h2>
+                        <span class="gallery-arrow">→</span>
+                    </div>
+                    <div class="gallery-image-container">
+                        <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=600" alt="Contemporary Art" class="gallery-image">
+                    </div>
+                    <div class="gallery-artists">
+                        <p>Gerhard Richter</p>
+                        <p>Martin Kippenberger</p>
+                        <p>Francis Bacon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Archive Page -->
+    <div id="archive-page" class="hidden archive-page">
+        <a href="#" class="back-btn" onclick="showPage('home')">← Back to Home</a>
+        
+        <div class="page-header">
+            <h2 id="archive-title"></h2>
+            <p id="archive-description"></p>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="search-filter-box">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="Search artworks by title, artist, or description..."
+                    onkeyup="filterArtworks()"
+                >
+            </div>
+            <div class="filter-section">
+                <label class="filter-label">Filter by:</label>
+                <div class="filter-tags" id="filter-tags"></div>
+                <button class="clear-filters hidden" id="clear-filters-btn" onclick="clearFilters()">
+                    Clear all filters
+                </button>
+            </div>
+        </div>
+
+        <p id="artwork-count" style="color: #666; margin-bottom: 2rem; font-size: 0.95rem;"></p>
+        <div class="artworks-grid" id="artworks-container"></div>
+    </div>
+
+    <!-- Artwork Detail Page -->
+    <div id="detail-page" class="hidden archive-page">
+        <a href="#" class="back-btn" onclick="showPage('archive')">← Back to Gallery</a>
+        
+        <div class="detail-view">
+            <div class="detail-content">
+                <div class="detail-image-container">
+                    <img id="detail-image" class="detail-image" src="" alt="">
+                </div>
+                <div class="detail-info">
+                    <h2 id="detail-title"></h2>
+                    
+                    <div class="info-group">
+                        <p class="info-label">Artist</p>
+                        <p class="info-value" id="detail-artist"></p>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-group">
+                            <p class="info-label">Year</p>
+                            <p class="info-value" id="detail-year"></p>
+                        </div>
+                        <div class="info-group">
+                            <p class="info-label">Medium</p>
+                            <p class="info-value" id="detail-medium"></p>
+                        </div>
+                    </div>
+
+                    <div class="info-group">
+                        <p class="info-label">Style</p>
+                        <p class="info-value" id="detail-style"></p>
+                    </div>
+
+                    <div class="info-group">
+                        <p class="info-label">Description</p>
+                        <p class="info-value" id="detail-description"></p>
+                    </div>
+
+                    <div class="info-group">
+                        <p class="info-label">Tags</p>
+                        <div class="artwork-tags" id="detail-tags"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock Data
+        const archives = [
+            {
+                id: '1',
+                title: 'Old Masters',
+                description: 'Classical works from the Renaissance and Baroque periods',
+                coverImageUrl: 'https://images.unsplash.com/photo-1578926078716-e65d6a6726a6?w=600'
+            },
+            {
+                id: '2',
+                title: 'Modern Art',
+                description: 'Revolutionary artworks from the 19th and 20th centuries',
+                coverImageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600'
+            },
+            {
+                id: '3',
+                title: 'Contemporary Art',
+                description: 'Cutting-edge works from living artists',
+                coverImageUrl: 'https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=600'
+            }
+        ];
+
+        const artworks = [
+            {
+                id: '1',
+                title: 'The Arnolfini Portrait',
+                artist: 'Jan Van Eyck',
+                year: '1434',
+                description: 'A double portrait of Giovanni di Nicolao Arnolfini and his wife',
+                medium: 'Oil on oak panel',
+                tags: ['renaissance', 'portrait', '15th-century'],
+                style: 'Northern Renaissance',
+                imageUrl: 'https://images.unsplash.com/photo-1580136579312-94651dfd596d?w=600',
+                archiveId: '1'
+            },
+            {
+                id: '2',
+                title: 'Three Dancers',
+                artist: 'Pablo Picasso',
+                year: '1925',
+                description: 'A major work by Pablo Picasso from the Surrealist period',
+                medium: 'Oil on canvas',
+                tags: ['surrealism', 'modern', '20th-century'],
+                style: 'Surrealism',
+                imageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600',
+                archiveId: '2'
+            },
+            {
+                id: '3',
+                title: 'Abstract Painting',
+                artist: 'Gerhard Richter',
+                year: '1990',
+                description: 'A contemporary abstract work exploring color and texture',
+                medium: 'Oil on canvas',
+                tags: ['abstract', 'contemporary', '20th-century'],
+                style: 'Abstract',
+                imageUrl: 'https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=600',
+                archiveId: '3'
+            }
+        ];
+
+        let currentArchive = null;
+        let currentArtwork = null;
+        let selectedFilters = [];
+
+        function showPage(page) {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('archive-page').classList.add('hidden');
+            document.getElementById('detail-page').classList.add('hidden');
+            document.getElementById(`${page}-page`).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function openArchive(archiveId) {
+            currentArchive = archives.find(a => a.id === archiveId);
+            document.getElementById('archive-title').textContent = currentArchive.title;
+            document.getElementById('archive-description').textContent = currentArchive.description;
+            
+            document.getElementById('search-input').value = '';
+            selectedFilters = [];
+            
+            renderFilterTags();
+            renderArtworks();
+            showPage('archive');
+        }
+
+        function renderFilterTags() {
+            const archiveArtworks = artworks.filter(art => art.archiveId === currentArchive.id);
+            const allTags = [...new Set(archiveArtworks.flatMap(art => art.tags))];
+            const allMediums = [...new Set(archiveArtworks.map(art => art.medium))];
+            const allStyles = [...new Set(archiveArtworks.map(art => art.style))];
+            const filterOptions = [...allTags, ...allMediums, ...allStyles];
+
+            const container = document.getElementById('filter-tags');
+            container.innerHTML = filterOptions.map(filter => `
+                <button 
+                    class="filter-tag ${selectedFilters.includes(filter) ? 'active' : ''}" 
+                    onclick="toggleFilter('${filter}')"
+                >
+                    ${filter}
+                </button>
+            `).join('');
+        }
+
+        function toggleFilter(filter) {
+            if (selectedFilters.includes(filter)) {
+                selectedFilters = selectedFilters.filter(f => f !== filter);
+            } else {
+                selectedFilters.push(filter);
+            }
+            renderFilterTags();
+            renderArtworks();
+            
+            const clearBtn = document.getElementById('clear-filters-btn');
+            if (selectedFilters.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        }
+
+        function clearFilters() {
+            selectedFilters = [];
+            renderFilterTags();
+            renderArtworks();
+            document.getElementById('clear-filters-btn').classList.add('hidden');
+        }
+
+        function filterArtworks() {
+            renderArtworks();
+        }
+
+        function renderArtworks() {
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+            let filtered = artworks.filter(art => art.archiveId === currentArchive.id);
+
+            if (searchQuery) {
+                filtered = filtered.filter(art =>
+                    art.title.toLowerCase().includes(searchQuery) ||
+                    art.artist.toLowerCase().includes(searchQuery) ||
+                    art.description.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            if (selectedFilters.length > 0) {
+                filtered = filtered.filter(art =>
+                    selectedFilters.every(filter =>
+                        art.tags.includes(filter) ||
+                        art.medium === filter ||
+                        art.style === filter
+                    )
+                );
+            }
+
+            const container = document.getElementById('artworks-container');
+            document.getElementById('artwork-count').textContent = 
+                `Showing ${filtered.length} artwork${filtered.length !== 1 ? 's' : ''}`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🖼️</div>
+                        <p style="font-size: 1.1rem;">No artworks found</p>
+                        <p style="font-size: 0.9rem;">Try adjusting your search or filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(artwork => `
+                <div class="artwork-card" onclick="openArtwork('${artwork.id}')">
+                    <div class="artwork-image-container">
+                        <img src="${artwork.imageUrl}" alt="${artwork.title}" class="artwork-image">
+                    </div>
+                    <div class="artwork-info">
+                        <div class="artwork-title">${artwork.title}</div>
+                        <div class="artwork-meta">${artwork.artist} • ${artwork.year}</div>
+                        <div class="artwork-tags">
+                            ${artwork.tags.slice(0, 2).map(tag => 
+                                `<span class="tag">${tag}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openArtwork(artworkId) {
+            currentArtwork = artworks.find(a => a.id === artworkId);
+            
+            document.getElementById('detail-image').src = currentArtwork.imageUrl;
+            document.getElementById('detail-title').textContent = currentArtwork.title;
+            document.getElementById('detail-artist').textContent = currentArtwork.artist;
+            document.getElementById('detail-year').textContent = currentArtwork.year;
+            document.getElementById('detail-medium').textContent = currentArtwork.medium;
+            document.getElementById('detail-style').textContent = currentArtwork.style;
+            document.getElementById('detail-description').textContent = currentArtwork.description;
+            
+            const tagsContainer = document.getElementById('detail-tags');
+            tagsContainer.innerHTML = currentArtwork.tags.map(tag => 
+                `<span class="tag">${tag}</span>`
+            ).join('');
+
+            showPage('detail');
+        }
+    </script>
+</body>
+</html>
